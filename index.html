@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Happy 2nd monthsary</title>
+    <meta
+      name="claude:search"
+      content="An interactive keepsake in blue florals. Open a navy envelope with a gold seal, then choose a camera for photos, a letter, or a vinyl record for music."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Nunito:wght@500;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <img class="f" id="tl" src="assets/tl.webp" alt="" /><img
+      class="f"
+      id="tr"
+      src="assets/tr.webp"
+      alt=""
+    /><img class="f" id="bl" src="assets/bl.webp" alt="" /><img
+      class="f"
+      id="br"
+      src="assets/br.webp"
+      alt=""
+    />
+    <main id="s1">
+      <button id="env" class="wiggle" aria-label="Open the envelope">
+        <i class="back"></i><i class="paper"></i><i class="front"></i><i class="flap"></i
+        ><i class="seal"></i>
+        <svg class="bow" viewBox="0 0 100 90" aria-hidden="true">
+          <path
+            d="M50 35C25 0 0 8 6 32s32 14 44 3C62 46 90 56 94 32S75 0 50 35ZM45 40 20 85l14-4 8 9 12-48 12 46 7-10 13 3-30-41Z"
+          />
+        </svg>
+      </button>
+      <h1>Happy 2nd monthsary</h1>
+      <p>Tap the envelope to open</p>
+    </main>
+    <main id="s2" hidden>
+      <h1>Where to first?</h1>
+      <div id="hub">
+        <button class="item" data-k="photos">
+          <img src="assets/camera.webp" alt="" /><b>Photos</b><span>See our moments</span>
+        </button>
+        <button class="item" data-k="letter">
+          <img src="assets/letter.webp" alt="" /><b>Letter</b
+          ><span>Read what I wrote</span>
+        </button>
+        <button class="item" data-k="music" aria-pressed="false">
+          <span class="disc"><img src="assets/vinyl.webp" alt="" /></span><b>Music</b
+          ><span id="state">Play our song</span>
+        </button>
+      </div>
+      <button class="close" id="reseal">Seal it again</button>
+    </main>
+    <main id="s3" hidden>
+      <div id="deck">
+        <div class="phone">
+          <div class="screen">
+            <div id="art"><div id="yt"></div></div>
+            <div class="song"><b>Heaven</b><span>Bryan Adams</span></div>
+            <div class="row">
+              <span id="now">0:00</span
+              ><input
+                id="seek"
+                type="range"
+                min="0"
+                max="100"
+                value="0"
+                aria-label="Song position"
+              /><span id="left">0:00</span>
+            </div>
+            <div class="row ctl">
+              <button id="rw" aria-label="Back 10 seconds">⏪︎</button
+              ><button id="pp" aria-label="Play">▶︎</button
+              ><button id="ff" aria-label="Forward 10 seconds">⏩︎</button>
+            </div>
+            <div class="row">
+              <span>🔈</span
+              ><input
+                id="vol"
+                type="range"
+                min="0"
+                max="100"
+                value="80"
+                aria-label="Volume"
+              /><span>🔊</span>
+            </div>
+          </div>
+        </div>
+        <img id="record" src="assets/record.webp" alt="Blue vinyl record" />
+      </div>
+      <div id="lyrics" aria-live="polite">
+        <p id="line"></p>
+        <p id="next"></p>
+      </div>
+      <button class="close" id="home">Back</button>
+    </main>
+    <dialog>
+      <div id="body"></div>
+      <button class="close" id="shut">Close</button>
+    </dialog>
+    <div id="flash"></div>
+    <script src="lyrics.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
